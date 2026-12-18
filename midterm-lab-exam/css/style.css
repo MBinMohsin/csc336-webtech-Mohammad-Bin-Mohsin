@@ -200,6 +200,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   height: 92%;
+  position: relative;
 }
 
 .product-img {
@@ -250,6 +251,102 @@ body {
   border-radius: 4px;
   font-size: 13px;
   font-weight: bold;
+  cursor: pointer;
+}
+
+.detail-card {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 20px;
+}
+
+.detail-large-img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.detail-heading {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.detail-rating {
+  font-size: 14px;
+  color: #757575;
+  margin-bottom: 15px;
+}
+
+.detail-price-panel {
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.detail-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.qty-label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.qty-btn {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  padding: 6px 14px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.qty-input {
+  width: 50px;
+  padding: 6px;
+  text-align: center;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.btn-buy {
+  background-color: #d04602;
+  color: #ffffff;
+  border: 1px solid #d04602;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-add-main {
+  background-color: #f85606;
+  color: #ffffff;
+  border: 1px solid #f85606;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 4px;
   cursor: pointer;
 }
 
@@ -313,4 +410,112 @@ body {
     flex-direction: column;
     gap: 10px;
   }
+}
+
+.filter-radio {
+  display: none;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.category-filters .cat-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #ffffff;
+  color: #212121;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.category-filters .cat-btn:hover {
+  border-color: hsl(25, 70%, 45%);
+  color: hsl(25, 70%, 45%);
+}
+
+#cat-all:checked ~ .category-filters .lbl-all,
+#cat-electronics:checked ~ .category-filters .lbl-electronics,
+#cat-mobiles:checked ~ .category-filters .lbl-mobiles,
+#cat-accessories:checked ~ .category-filters .lbl-accessories,
+#cat-home:checked ~ .category-filters .lbl-home {
+  background-color: hsl(25, 70%, 45%);
+  color: #ffffff;
+  border-color: hsl(25, 70%, 45%);
+}
+
+#cat-electronics:checked ~ .row [data-category]:not([data-category="electronics"]),
+#cat-mobiles:checked ~ .row [data-category]:not([data-category="mobiles"]),
+#cat-accessories:checked ~ .row [data-category]:not([data-category="accessories"]),
+#cat-home:checked ~ .row [data-category]:not([data-category="home"]) {
+  display: none !important;
+}
+
+.product-layout-grid {
+  display: grid;
+  grid-template-areas: 
+    "image"
+    "details"
+    "description";
+  grid-template-columns: 1fr;
+  gap: 15px;
+  align-items: start;
+}
+
+.grid-image {
+  grid-area: image;
+}
+
+.grid-details {
+  grid-area: details;
+}
+
+.grid-description {
+  grid-area: description;
+}
+
+@media (min-width: 655px) {
+  .product-layout-grid {
+    grid-template-areas: 
+      "image details"
+      "description description";
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .grid-details {
+    position: sticky;
+    top: 85px;
+  }
+  
+  .grid-details .detail-card {
+    box-shadow: 2px 15px 30px -10px rgba(57, 55, 52, 0.855);
+    border: none;
+  }
+}
+
+.premium-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #ffd700;
+  color: #212121;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  z-index: 2;
+}
+
+.hidden-by-search {
+  display: none !important;
 }
