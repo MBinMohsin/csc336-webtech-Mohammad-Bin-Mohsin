@@ -5,6 +5,77 @@ const Product = require("../models/Product");
 const router = express.Router();
 
 const MAX_QTY = 3;
+const FREE_SHIPPING_THRESHOLD = 5500;
+const SHIPPING_FEE = 200;
+
+router.get("/", async function (req, res, next) {
+  try {
+    const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
+
+    if (cart.length === 0) {
+      return res.render("cart", {
+        cartItems: [],
+        subtotal: 0,
+        shipping: 0,
+        isFreeShipping: false,
+        amountForFreeShipping: FREE_SHIPPING_THRESHOLD,
+        grandTotal: 0,
+        freeShippingThreshold: FREE_SHIPPING_THRESHOLD
+      });
+    }
+
+    const productIds = cart
+      .map(function (item) {
+        return item.productId;
+      })
+      .filter(function (id) {
+        return mongoose.Types.ObjectId.isValid(id);
+      });
+
+    const products = productIds.length > 0
+      ? await Product.find({ _id: { $in: productIds } })
+      : [];
+
+    const cartItems = cart
+      .map(function (item) {
+        const product = products.find(function (p) {
+          return p._id.toString() === item.productId;
+        });
+        if (!product) {
+          return null;
+        }
+        return {
+          product: product,
+          qty: item.qty,
+          lineTotal: product.price * item.qty
+        };
+      })
+      .filter(function (entry) {
+        return entry !== null;
+      });
+
+    const subtotal = cartItems.reduce(function (sum, item) {
+      return sum + item.lineTotal;
+    }, 0);
+
+    const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+    const shipping = cartItems.length === 0 ? 0 : (isFreeShipping ? 0 : SHIPPING_FEE);
+    const amountForFreeShipping = isFreeShipping ? 0 : (FREE_SHIPPING_THRESHOLD - subtotal);
+    const grandTotal = subtotal + shipping;
+
+    return res.render("cart", {
+      cartItems: cartItems,
+      subtotal: subtotal,
+      shipping: shipping,
+      isFreeShipping: isFreeShipping,
+      amountForFreeShipping: amountForFreeShipping,
+      grandTotal: grandTotal,
+      freeShippingThreshold: FREE_SHIPPING_THRESHOLD
+    });
+  } catch (err) {
+    next(err);
+  }
+});
 
 router.post("/add/:id", async function (req, res, next) {
   try {
