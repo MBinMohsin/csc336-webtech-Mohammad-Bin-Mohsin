@@ -1,0 +1,44 @@
+<%- include("partials/header", { pageTitle: "Daraz.pk: Online Shopping Pakistan", activeNav: "home" }) %>
+
+  <main class="container">
+
+    <section class="promo-section">
+      <img src="/images/banner.png" alt="Daraz Mega Shopping Festival Deals" class="promo-banner">
+    </section>
+
+    <section>
+      <h2 class="section-title">Featured Products &amp; Flash Deals</h2>
+      <div class="row">
+        <% if (products && products.length > 0) { %>
+          <% for (let i = 0; i < products.length; i++) { %>
+            <% const product = products[i]; %>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+              <article class="product-card">
+                <a href="/products/<%= product._id %>">
+                  <img src="<%= product.image %>" alt="<%= product.name %>" class="product-img">
+                </a>
+                <a href="/products/<%= product._id %>" class="product-title"><%= product.name %></a>
+                <div class="price-box">
+                  <span class="current-price">Rs. <%= product.price.toLocaleString("en-US") %></span>
+                  <% if (product.originalPrice) { %>
+                    <span class="original-price">Rs. <%= product.originalPrice.toLocaleString("en-US") %></span>
+                  <% } %>
+                  <% if (product.discount) { %>
+                    <span class="discount-tag"><%= product.discount %></span>
+                  <% } %>
+                </div>
+                <a href="/products/<%= product._id %>" class="btn btn-primary add-cart-btn" style="display: block; text-align: center; text-decoration: none;">View Details</a>
+              </article>
+            </div>
+          <% } %>
+        <% } else { %>
+          <div class="col-12">
+            <p>No products found yet. Run <code>npm run seed</code> to add products to the database.</p>
+          </div>
+        <% } %>
+      </div>
+    </section>
+
+  </main>
+
+<%- include("partials/footer") %>

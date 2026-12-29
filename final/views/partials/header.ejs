@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-row">
+        <a href="/" class="logo">Daraz</a>
+        <div class="search-form">
+          <input type="text" class="search-input" placeholder="Search in Daraz...">
+          <button type="button" class="search-btn">Search</button>
+        </div>
+        <div class="header-links">
+          <a href="/cart" class="cart-link">🛒 Cart (<%= typeof cartCount !== "undefined" ? cartCount : 0 %>)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar main-nav">
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="/" class="<%= activeNav === 'home' ? 'active' : '' %>">Home</a></li>
+        <li><a href="/products/1" class="<%= activeNav === 'product' ? 'active' : '' %>">Featured Deal (Product Detail)</a></li>
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Mobiles</a></li>
+        <li><a href="#">Home &amp; Living</a></li>
+        <li><a href="#">Fashion</a></li>
+        <li><a href="#">Customer Care</a></li>
+      </ul>
+    </div>
+  </nav>
