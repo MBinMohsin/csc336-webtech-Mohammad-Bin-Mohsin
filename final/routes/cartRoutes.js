@@ -8,6 +8,14 @@ const MAX_QTY = 3;
 const FREE_SHIPPING_THRESHOLD = 5500;
 const SHIPPING_FEE = 200;
 
+function calcCartCount(cart) {
+  let count = 0;
+  for (let i = 0; i < cart.length; i++) {
+    count = count + cart[i].qty;
+  }
+  return count;
+}
+
 router.get("/", async function (req, res, next) {
   try {
     const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
@@ -36,23 +44,35 @@ router.get("/", async function (req, res, next) {
       ? await Product.find({ _id: { $in: productIds } })
       : [];
 
-    const cartItems = cart
-      .map(function (item) {
-        const product = products.find(function (p) {
-          return p._id.toString() === item.productId;
-        });
-        if (!product) {
-          return null;
-        }
-        return {
+    const validCart = [];
+    const cartItems = [];
+    let removedCount = 0;
+
+    for (let i = 0; i < cart.length; i++) {
+      const item = cart[i];
+      const product = products.find(function (p) {
+        return p._id.toString() === item.productId;
+      });
+      if (!product) {
+        removedCount = removedCount + 1;
+      } else {
+        validCart.push(item);
+        cartItems.push({
           product: product,
           qty: item.qty,
           lineTotal: product.price * item.qty
-        };
-      })
-      .filter(function (entry) {
-        return entry !== null;
-      });
+        });
+      }
+    }
+
+    if (removedCount > 0) {
+      req.session.cart = validCart;
+      res.locals.cartCount = calcCartCount(validCart);
+      const removedMsg = removedCount === 1
+        ? "One item was removed from your cart because the product is no longer available."
+        : removedCount + " items were removed from your cart because those products are no longer available.";
+      res.locals.errorMessages = (res.locals.errorMessages || []).concat([removedMsg]);
+    }
 
     const subtotal = cartItems.reduce(function (sum, item) {
       return sum + item.lineTotal;
@@ -147,6 +167,90 @@ router.post("/add/:id", async function (req, res, next) {
   } catch (err) {
     next(err);
   }
+});
+
+router.post("/update/:id", async function (req, res, next) {
+  try {
+    const id = req.params.id;
+    const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
+    const qty = parseInt(req.body.qty, 10);
+
+    if (isNaN(qty)) {
+      req.flash("error", "Please enter a valid quantity.");
+      return res.redirect("/cart");
+    }
+
+    if (qty <= 0) {
+      req.session.cart = cart.filter(function (item) {
+        return item.productId !== id;
+      });
+      req.flash("success", "Item removed from cart.");
+      return res.redirect("/cart");
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      req.session.cart = cart.filter(function (item) {
+        return item.productId !== id;
+      });
+      req.flash("error", "Product no longer exists and was removed from your cart.");
+      return res.redirect("/cart");
+    }
+
+    const product = await Product.findById(id);
+    if (!product) {
+      req.session.cart = cart.filter(function (item) {
+        return item.productId !== id;
+      });
+      req.flash("error", "Product no longer exists and was removed from your cart.");
+      return res.redirect("/cart");
+    }
+
+    const maxAllowed = Math.min(MAX_QTY, product.stock);
+    if (qty > maxAllowed) {
+      if (product.stock < MAX_QTY) {
+        req.flash("error", "Cannot update quantity. Maximum available stock for " + product.name + " is " + product.stock + ".");
+      } else {
+        req.flash("error", "Cannot update quantity. Maximum limit is " + MAX_QTY + " per product.");
+      }
+      return res.redirect("/cart");
+    }
+
+    let found = false;
+    for (let i = 0; i < cart.length; i++) {
+      if (cart[i].productId === id) {
+        cart[i].qty = qty;
+        found = true;
+        break;
+      }
+    }
+
+    if (found) {
+      req.session.cart = cart;
+      req.flash("success", product.name + " quantity updated.");
+    } else {
+      req.flash("error", "Item not found in cart.");
+    }
+
+    return res.redirect("/cart");
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post("/remove/:id", function (req, res) {
+  const id = req.params.id;
+  const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
+  req.session.cart = cart.filter(function (item) {
+    return item.productId !== id;
+  });
+  req.flash("success", "Item removed from cart.");
+  return res.redirect("/cart");
+});
+
+router.post("/clear", function (req, res) {
+  req.session.cart = [];
+  req.flash("success", "Cart cleared.");
+  return res.redirect("/cart");
 });
 
 module.exports = router;

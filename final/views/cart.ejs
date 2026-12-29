@@ -19,6 +19,7 @@
                 <th style="padding: 12px 10px;">Price</th>
                 <th style="padding: 12px 10px;">Quantity</th>
                 <th style="padding: 12px 10px;">Line Total</th>
+                <th style="padding: 12px 10px;">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -36,16 +37,30 @@
                   <td style="padding: 12px 10px; white-space: nowrap;">
                     Rs. <%= Number(item.product.price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
                   </td>
-                  <td style="padding: 12px 10px;">
-                    <%= item.qty %>
+                  <td style="padding: 12px 10px; white-space: nowrap;">
+                    <form action="/cart/update/<%= item.product._id %>" method="POST" style="display: flex; align-items: center; gap: 6px; margin: 0;">
+                      <input type="number" name="qty" value="<%= item.qty %>" class="qty-input" style="width: 56px; padding: 6px; height: 34px;">
+                      <button type="submit" class="btn btn-primary" style="width: auto; padding: 6px 12px; font-size: 13px;">Update</button>
+                    </form>
                   </td>
                   <td style="padding: 12px 10px; font-weight: bold; color: #f85606; white-space: nowrap;">
                     Rs. <%= Number(item.lineTotal).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+                  </td>
+                  <td style="padding: 12px 10px; white-space: nowrap;">
+                    <form action="/cart/remove/<%= item.product._id %>" method="POST" style="margin: 0;">
+                      <button type="submit" class="btn" style="width: auto; padding: 6px 12px; font-size: 13px; background-color: #ffffff; color: #c62828; border: 1px solid #c62828; border-radius: 4px; cursor: pointer;">Remove</button>
+                    </form>
                   </td>
                 </tr>
               <% } %>
             </tbody>
           </table>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+          <form action="/cart/clear" method="POST" style="margin: 0;">
+            <button type="submit" class="btn" style="width: auto; padding: 8px 16px; font-size: 13px; background-color: #ffffff; color: #555; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;">Clear cart</button>
+          </form>
         </div>
       </section>
 
