@@ -71,7 +71,10 @@ router.get("/", async function (req, res, next) {
       const removedMsg = removedCount === 1
         ? "One item was removed from your cart because the product is no longer available."
         : removedCount + " items were removed from your cart because those products are no longer available.";
-      res.locals.errorMessages = (res.locals.errorMessages || []).concat([removedMsg]);
+      if (!res.locals.flash) {
+        res.locals.flash = { success: [], error: [] };
+      }
+      res.locals.flash.error = res.locals.flash.error.concat([removedMsg]);
     }
 
     const subtotal = cartItems.reduce(function (sum, item) {

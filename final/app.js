@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const session = require("express-session");
 const flash = require("connect-flash");
+const { requestLogger, attachLocals } = require("./middleware/customMiddleware");
 const productRoutes = require("./routes/productRoutes");
 const cartRoutes = require("./routes/cartRoutes");
 
@@ -17,6 +18,7 @@ const SESSION_SECRET = process.env.SESSION_SECRET;
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
+app.use(requestLogger);
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -33,18 +35,7 @@ app.use(session({
 }));
 
 app.use(flash());
-
-app.use(function (req, res, next) {
-  const cart = req.session.cart || [];
-  let cartCount = 0;
-  for (let i = 0; i < cart.length; i++) {
-    cartCount = cartCount + cart[i].qty;
-  }
-  res.locals.cartCount = cartCount;
-  res.locals.successMessages = req.flash("success");
-  res.locals.errorMessages = req.flash("error");
-  next();
-});
+app.use(attachLocals);
 
 app.use("/", productRoutes);
 app.use("/cart", cartRoutes);
