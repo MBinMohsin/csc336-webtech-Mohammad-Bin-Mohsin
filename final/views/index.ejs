@@ -8,8 +8,8 @@
 
     <section>
       <h2 class="section-title">Featured Products &amp; Flash Deals</h2>
-      <div class="row">
-        <% if (products && products.length > 0) { %>
+      <% if (products && products.length > 0) { %>
+        <div class="row">
           <% for (let i = 0; i < products.length; i++) { %>
             <% const product = products[i]; %>
             <div class="col-12 col-sm-6 col-md-4 col-lg-3">
@@ -19,9 +19,9 @@
                 </a>
                 <a href="/products/<%= product._id %>" class="product-title"><%= product.name %></a>
                 <div class="price-box">
-                  <span class="current-price">Rs. <%= product.price.toLocaleString("en-US") %></span>
+                  <span class="current-price">Rs. <%= Number(product.price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
                   <% if (product.originalPrice) { %>
-                    <span class="original-price">Rs. <%= product.originalPrice.toLocaleString("en-US") %></span>
+                    <span class="original-price">Rs. <%= Number(product.originalPrice).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
                   <% } %>
                   <% if (product.discount) { %>
                     <span class="discount-tag"><%= product.discount %></span>
@@ -31,12 +31,12 @@
               </article>
             </div>
           <% } %>
-        <% } else { %>
-          <div class="col-12">
-            <p>No products found yet. Run <code>npm run seed</code> to add products to the database.</p>
-          </div>
-        <% } %>
-      </div>
+        </div>
+      <% } else { %>
+        <div class="detail-card" style="text-align: center; padding: 40px 20px;">
+          <p style="font-size: 16px; color: #555; margin: 0;">No products available</p>
+        </div>
+      <% } %>
     </section>
 
   </main>

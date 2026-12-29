@@ -26,7 +26,12 @@ router.get("/products/:id", async function (req, res, next) {
     }
 
     if (!product) {
-      return res.status(404).send("Product not found");
+      return res.status(404).render("error", {
+        pageTitle: "Product not found - Daraz.pk",
+        statusCode: 404,
+        heading: "Product not found",
+        message: "The product you are looking for does not exist or may have been removed."
+      });
     }
 
     res.render("product", {

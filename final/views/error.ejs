@@ -1,0 +1,12 @@
+<%- include("partials/header", { pageTitle: pageTitle, activeNav: "" }) %>
+
+  <main class="container">
+    <section class="detail-card" style="text-align: center; padding: 50px 20px;">
+      <p style="font-size: 48px; font-weight: bold; color: #f85606; margin: 0 0 10px 0;"><%= statusCode %></p>
+      <h1 class="detail-heading" style="margin-bottom: 12px;"><%= heading %></h1>
+      <p style="color: #555; font-size: 15px; margin: 0 0 24px 0;"><%= message %></p>
+      <a href="/" class="btn btn-primary" style="display: inline-block; width: auto; padding: 10px 24px; text-decoration: none;">Back to Home</a>
+    </section>
+  </main>
+
+<%- include("partials/footer") %>

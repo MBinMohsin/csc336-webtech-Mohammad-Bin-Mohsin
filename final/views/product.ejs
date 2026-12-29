@@ -10,12 +10,12 @@
 
         <div class="col-12 col-md-7">
           <h1 class="detail-heading"><%= product.name %></h1>
-          <p class="detail-rating">★★★★★ <%= product.rating || 4.8 %> Rating | <%= product.reviews || 0 %> Reviews | Brand: <%= product.brand || "Daraz Official" %></p>
+          <p class="detail-rating">★★★★★ <%= product.rating || 4.8 %> Rating | <%= product.reviews || 0 %> Reviews | Category: <strong><%= product.category %></strong> | Brand: <%= product.brand || "Daraz Official" %></p>
 
           <div class="detail-price-panel">
-            <span class="current-price">Rs. <%= product.price.toLocaleString("en-US") %></span>
+            <span class="current-price">Rs. <%= Number(product.price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
             <% if (product.originalPrice) { %>
-              <span class="original-price">Rs. <%= product.originalPrice.toLocaleString("en-US") %></span>
+              <span class="original-price">Rs. <%= Number(product.originalPrice).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
             <% } %>
             <% if (product.discount) { %>
               <span class="discount-tag"><%= product.discount %> Off</span>
@@ -23,6 +23,15 @@
           </div>
 
           <p class="detail-desc"><%= product.description %></p>
+
+          <p style="margin: 0 0 16px 0; font-size: 14px;">
+            <strong>Availability:</strong>
+            <% if (product.stock > 0) { %>
+              <span style="color: #2e7d32; font-weight: bold;">In stock</span>
+            <% } else { %>
+              <span style="color: #c62828; font-weight: bold;">Out of stock</span>
+            <% } %>
+          </p>
 
           <div class="quantity-box">
             <span class="qty-label">Quantity:</span>
@@ -53,7 +62,8 @@
       <h2 class="section-title" style="margin-top: 0;">Product Specifications</h2>
       <ul class="spec-list">
         <li><strong>Brand:</strong> <%= product.brand || "Daraz Official" %></li>
-        <li><strong>Category:</strong> <%= product.category || "General" %></li>
+        <li><strong>Category:</strong> <%= product.category %></li>
+        <li><strong>Status:</strong> <%= product.stock > 0 ? "In stock" : "Out of stock" %></li>
         <% if (product.specs && product.specs.length > 0) { %>
           <% for (let i = 0; i < product.specs.length; i++) { %>
             <li><strong><%= product.specs[i].label %>:</strong> <%= product.specs[i].value %></li>
