@@ -27,7 +27,9 @@
                     <span class="discount-tag"><%= product.discount %></span>
                   <% } %>
                 </div>
-                <a href="/products/<%= product._id %>" class="btn btn-primary add-cart-btn" style="display: block; text-align: center; text-decoration: none;">View Details</a>
+                <form action="/cart/add/<%= product._id %>" method="POST" style="margin: 0;">
+                  <button type="submit" class="btn btn-primary add-cart-btn">Add to Cart</button>
+                </form>
               </article>
             </div>
           <% } %>

@@ -35,3 +35,23 @@
       </ul>
     </div>
   </nav>
+
+  <% if (typeof successMessages !== "undefined" && successMessages.length > 0) { %>
+    <div class="container" style="margin-top: 14px;">
+      <% for (let i = 0; i < successMessages.length; i++) { %>
+        <div style="background-color: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; border-radius: 4px; padding: 10px 14px; font-size: 14px; margin-bottom: 8px;">
+          <%= successMessages[i] %>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+
+  <% if (typeof errorMessages !== "undefined" && errorMessages.length > 0) { %>
+    <div class="container" style="margin-top: 14px;">
+      <% for (let i = 0; i < errorMessages.length; i++) { %>
+        <div style="background-color: #ffebee; color: #c62828; border: 1px solid #ef9a9a; border-radius: 4px; padding: 10px 14px; font-size: 14px; margin-bottom: 8px;">
+          <%= errorMessages[i] %>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
