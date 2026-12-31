@@ -1,0 +1,13 @@
+{
+  "name": "daraz-lab-4",
+  "version": "1.0.0",
+  "description": "Minimal Express API returning products JSON for Lab 4",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
