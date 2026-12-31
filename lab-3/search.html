@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3 - Drill 2: Live Product Search</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f5f5;
+      color: #212121;
+    }
+    .topbar {
+      background-color: #f85606;
+      color: #ffffff;
+      padding: 14px 20px;
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .drill-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      margin-left: 14px;
+      padding-bottom: 3px;
+    }
+    .drill-nav a.active {
+      font-weight: bold;
+      border-bottom: 2px solid #ffffff;
+    }
+    .container {
+      max-width: 720px;
+      margin: 36px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 24px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+    }
+    .subtitle {
+      margin: 0 0 18px 0;
+      color: #616161;
+      font-size: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #f85606;
+    }
+    .count {
+      margin: 12px 0;
+      font-size: 13px;
+      color: #616161;
+    }
+    .product-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border: 1px solid #eeeeee;
+      border-radius: 4px;
+    }
+    .product-list li {
+      padding: 11px 14px;
+      border-bottom: 1px solid #eeeeee;
+      font-size: 14px;
+    }
+    .product-list li:last-child {
+      border-bottom: none;
+    }
+    .product-list li:hover {
+      background-color: #fff6f2;
+    }
+    .empty {
+      padding: 16px;
+      text-align: center;
+      color: #757575;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="stepper.html" class="brand">Daraz Lab 3</a>
+      <nav class="drill-nav">
+        <a href="stepper.html">1. Stepper</a>
+        <a href="search.html" class="active">2. Live Search</a>
+        <a href="email.html">3. Email Check</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Live Product Search</h1>
+      <p class="subtitle">Type to filter the 10 Daraz products instantly with no page reload.</p>
+
+      <input type="text" id="searchInput" class="search-input" placeholder="Search products (e.g. Wireless, Camera, Watch)...">
+      <p id="resultCount" class="count">Showing 10 of 10 products</p>
+
+      <ul id="productList" class="product-list"></ul>
+    </section>
+  </main>
+
+  <script>
+    const products = [
+      "Wireless Over-Ear Noise-Cancelling Headphones",
+      "Flagship 5G Smartphone 6.7 AMOLED Display",
+      "Smart Fitness Watch with Heart Rate & SpO2",
+      "Fast Qi Wireless Charging Pad 15W Slim",
+      "Ergonomic Office & Gaming Chair Lumbar Support",
+      "Mechanical RGB Gaming Keyboard Clicky Switches",
+      "Ultra HD 4K Action Camera Waterproof 30m",
+      "Stainless Steel Electric Kettle 1.8L (1500W)",
+      "Portable Bluetooth Mini Speaker Bass Boost",
+      "USB-C 65W Fast Wall Charger GaN Adapter"
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const productList = document.getElementById("productList");
+    const resultCount = document.getElementById("resultCount");
+
+    function renderList(items) {
+      productList.innerHTML = "";
+      resultCount.textContent = "Showing " + items.length + " of " + products.length + " products";
+
+      if (items.length === 0) {
+        const emptyLi = document.createElement("li");
+        emptyLi.className = "empty";
+        emptyLi.textContent = "No matching products found.";
+        productList.appendChild(emptyLi);
+        return;
+      }
+
+      for (let i = 0; i < items.length; i++) {
+        const li = document.createElement("li");
+        li.textContent = items[i];
+        productList.appendChild(li);
+      }
+    }
+
+    searchInput.addEventListener("input", function () {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = [];
+
+      for (let i = 0; i < products.length; i++) {
+        if (products[i].toLowerCase().indexOf(query) !== -1) {
+          filtered.push(products[i]);
+        }
+      }
+
+      renderList(filtered);
+    });
+
+    renderList(products);
+  </script>
+</body>
+</html>

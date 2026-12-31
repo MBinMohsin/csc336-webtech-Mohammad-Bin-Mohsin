@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3 - Drill 1: Quantity Stepper</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f5f5;
+      color: #212121;
+    }
+    .topbar {
+      background-color: #f85606;
+      color: #ffffff;
+      padding: 14px 20px;
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .drill-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      margin-left: 14px;
+      padding-bottom: 3px;
+    }
+    .drill-nav a.active {
+      font-weight: bold;
+      border-bottom: 2px solid #ffffff;
+    }
+    .container {
+      max-width: 720px;
+      margin: 36px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      color: #212121;
+    }
+    .subtitle {
+      margin: 0 0 24px 0;
+      color: #616161;
+      font-size: 14px;
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .step-btn {
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
+      font-weight: bold;
+      border: none;
+      background-color: #f85606;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .step-btn:hover {
+      background-color: #e04d05;
+    }
+    .step-btn:disabled {
+      background-color: #bdbdbd;
+      cursor: not-allowed;
+    }
+    .qty-value {
+      width: 72px;
+      height: 48px;
+      line-height: 48px;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      background-color: #fafafa;
+      border-left: 1px solid #d0d0d0;
+      border-right: 1px solid #d0d0d0;
+    }
+    .status {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #555555;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="stepper.html" class="brand">Daraz Lab 3</a>
+      <nav class="drill-nav">
+        <a href="stepper.html" class="active">1. Stepper</a>
+        <a href="search.html">2. Live Search</a>
+        <a href="email.html">3. Email Check</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Quantity Stepper</h1>
+      <p class="subtitle">Wireless Over-Ear Noise-Cancelling Headphones &mdash; Quantity cannot go below 1.</p>
+
+      <div class="stepper">
+        <button type="button" id="decBtn" class="step-btn" disabled>&minus;</button>
+        <div id="qtyDisplay" class="qty-value">1</div>
+        <button type="button" id="incBtn" class="step-btn">+</button>
+      </div>
+
+      <p id="statusMsg" class="status">Minimum quantity reached (1).</p>
+    </section>
+  </main>
+
+  <script>
+    let quantity = 1;
+
+    const decBtn = document.getElementById("decBtn");
+    const incBtn = document.getElementById("incBtn");
+    const qtyDisplay = document.getElementById("qtyDisplay");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function updateDisplay() {
+      qtyDisplay.textContent = quantity;
+      if (quantity <= 1) {
+        decBtn.disabled = true;
+        statusMsg.textContent = "Minimum quantity reached (1).";
+      } else {
+        decBtn.disabled = false;
+        statusMsg.textContent = "Selected quantity: " + quantity;
+      }
+    }
+
+    incBtn.addEventListener("click", function () {
+      quantity = quantity + 1;
+      updateDisplay();
+    });
+
+    decBtn.addEventListener("click", function () {
+      if (quantity > 1) {
+        quantity = quantity - 1;
+      }
+      updateDisplay();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3 - Drill 3: Real-Time Email Validator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f5f5;
+      color: #212121;
+    }
+    .topbar {
+      background-color: #f85606;
+      color: #ffffff;
+      padding: 14px 20px;
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .drill-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      margin-left: 14px;
+      padding-bottom: 3px;
+    }
+    .drill-nav a.active {
+      font-weight: bold;
+      border-bottom: 2px solid #ffffff;
+    }
+    .container {
+      max-width: 720px;
+      margin: 36px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 28px 24px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+    }
+    .subtitle {
+      margin: 0 0 20px 0;
+      color: #616161;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .email-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 2px solid #d0d0d0;
+      border-radius: 4px;
+      outline: none;
+    }
+    .email-input.valid {
+      border-color: #2e7d32;
+      background-color: #f4fbf5;
+    }
+    .email-input.invalid {
+      border-color: #c62828;
+      background-color: #fff6f6;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      min-height: 20px;
+    }
+    .feedback.valid {
+      color: #2e7d32;
+    }
+    .feedback.invalid {
+      color: #c62828;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="stepper.html" class="brand">Daraz Lab 3</a>
+      <nav class="drill-nav">
+        <a href="stepper.html">1. Stepper</a>
+        <a href="search.html">2. Live Search</a>
+        <a href="email.html" class="active">3. Email Check</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Real-Time Email Validator</h1>
+      <p class="subtitle">Type an email address to validate it live using a regular expression.</p>
+
+      <label for="emailInput">Email Address</label>
+      <input type="text" id="emailInput" class="email-input" placeholder="e.g. mohammad@example.com">
+      <div id="feedbackMsg" class="feedback"></div>
+    </section>
+  </main>
+
+  <script>
+    const emailInput = document.getElementById("emailInput");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    emailInput.addEventListener("input", function () {
+      const value = emailInput.value.trim();
+
+      if (value === "") {
+        emailInput.classList.remove("valid");
+        emailInput.classList.remove("invalid");
+        feedbackMsg.className = "feedback";
+        feedbackMsg.textContent = "";
+        return;
+      }
+
+      if (emailPattern.test(value)) {
+        emailInput.classList.add("valid");
+        emailInput.classList.remove("invalid");
+        feedbackMsg.className = "feedback valid";
+        feedbackMsg.textContent = "\u2713 Valid email address";
+      } else {
+        emailInput.classList.add("invalid");
+        emailInput.classList.remove("valid");
+        feedbackMsg.className = "feedback invalid";
+        feedbackMsg.textContent = "\u2717 Please enter a valid email address";
+      }
+    });
+  </script>
+</body>
+</html>
